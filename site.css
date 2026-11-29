@@ -99,6 +99,13 @@ img:not([src]) { visibility: hidden; }
 .album .title b { color: var(--faint); font-weight: normal; margin-right: 6px; font-variant-numeric: tabular-nums; }
 .album .artist { color: var(--muted); font-size: 12px; }
 
+/* Bio */
+.bio { display: grid; grid-template-columns: max-content 1fr; gap: 0 28px; margin: 0; padding-top: 4px; }
+.bio dt, .bio dd { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.bio dt { color: var(--faint); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; line-height: 19px; }
+.bio dd { margin: 0; }
+.bio :nth-last-child(-n+2) { border-bottom: 0; }
+
 footer { text-align: center; color: var(--faint); font-size: 11px; padding: 0 24px 40px; }
 
 @media (max-width: 600px) {

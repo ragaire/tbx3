@@ -2,6 +2,23 @@ window.CONFIG = {
   name: 'TBX3',
   aka: 'Geld $ebinski',
 
+  bio: [
+    ['name', 'tbx'],
+    ['age', '37'],
+    ['location', 'Tennessee 🇺🇸'],
+    ['likes', 'guns, beer, cows, america, trucks, steak, freedom'],
+    ['dislikes', 'liberals, vegans, taxes, immigrants, vegetables, cyclists'],
+    ['hobbies', 'gaming, drinking, arguing, walking'],
+    ['IQ', '147'],
+    ['status', 'sigma'],
+    ['religion', 'catholic'],
+    ['music', 'country'],
+    ['food', 'meat'],
+    ['drink', 'beer'],
+    ['politics', 'complicated'],
+    ['motto', 'don’t tread on me 🦅'],
+  ],
+
   links: [
     { label: 'Steam', url: 'https://steamcommunity.com/id/ronnyronan/' },
     { label: 'Tbx3 discord', url: 'https://discord.com/users/1021700689887494145' },

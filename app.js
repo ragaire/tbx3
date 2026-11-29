@@ -242,6 +242,14 @@
     }
   }
 
+  function bio() {
+    const section = $('#bio');
+    const rows = C.bio || [];
+    if (!rows.length) { section.hidden = true; return; }
+    const dl = $('.bio', section);
+    for (const [k, v] of rows) dl.append(el('dt', null, k), el('dd', null, v));
+  }
+
   /* ---------- Live listening via Last.fm ---------- */
   function ago(seconds) {
     const s = Date.now() / 1000 - seconds;
@@ -296,6 +304,7 @@
 
   const limits = C.limits || {};
   const top = list('topSongs').slice(0, limits.topSongs ?? 5);
+  bio();
   listening();
   steam();
   songs('#top-songs', top, true, `Top ${top.length || limits.topSongs || 5} songs`);
