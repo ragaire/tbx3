@@ -8,6 +8,5 @@ window.MUSIC = {
     { title: 'The Ecstacy Once Told', artist: 'The Dolly Rocker Movement' },
     { title: '...Baby One More Time', artist: 'Britney Spears' },
     { title: '122 Days', artist: '$uicideBoy$' },
-    { title: 'The Winner Takes it All', artist: 'ABBA' },
   ],
 };

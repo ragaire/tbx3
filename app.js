@@ -250,6 +250,35 @@
     for (const [k, v] of rows) dl.append(el('dt', null, k), el('dd', null, v));
   }
 
+  function build() {
+    const b = C.build;
+    if (!b) return;
+    const section = $('#build');
+    $('h2', section).textContent = b.heading;
+    const photo = $('img', section);
+    photo.alt = b.alt || '';
+    photo.src = b.image;
+    $('.big', section).textContent = b.title || '';
+    $('.story', section).textContent = b.story || '';
+    for (const [k, v] of b.specs || []) $('dl', section).append(el('dt', null, k), el('dd', null, v));
+    for (const s of b.screens || []) {
+      const shot = img(s.src);
+      shot.alt = s.alt || '';
+      shot.width = 480;
+      shot.height = 1014;
+      $('.screens', section).append(shot);
+    }
+    if (b.download) {
+      const a = el('a', null, b.download.label);
+      a.href = b.download.file;
+      a.setAttribute('download', '');
+      const get = $('.get', section);
+      get.append(a, el('span', 'sub', b.download.note));
+      get.hidden = false;
+    }
+    section.hidden = false;
+  }
+
   /* ---------- Live listening via Last.fm ---------- */
   function ago(seconds) {
     const s = Date.now() / 1000 - seconds;
@@ -305,6 +334,7 @@
   const limits = C.limits || {};
   const top = list('topSongs').slice(0, limits.topSongs ?? 5);
   bio();
+  build();
   listening();
   steam();
   songs('#top-songs', top, true, `Top ${top.length || limits.topSongs || 5} songs`);
