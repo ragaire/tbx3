@@ -148,6 +148,28 @@ html:has(.about[open]) { overflow: hidden; }
 .build.chat .page img { border-radius: 18px; transform: rotate(4deg); }
 .build.chat .page:hover img { transform: rotate(0) scale(1.03); }
 
+/* Guestbook */
+#guestbook .big { margin: 20px 0 10px; font: 32px/1.05 Archivo, sans-serif; letter-spacing: -0.03em; }
+#guestbook .story { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
+.sign { display: grid; gap: 14px; justify-items: start; }
+.sign label { display: grid; gap: 6px; width: 100%; color: var(--muted); font-size: 12px; }
+.sign label:first-child { max-width: 280px; }
+.sign input, .sign textarea {
+  width: 100%; padding: 11px 12px; border: 1px solid var(--faint); border-radius: 0;
+  background: var(--tile); color: var(--ink); font: 16px/1.4 Arial, sans-serif; resize: vertical;
+}
+.sign input:focus, .sign textarea:focus { outline: none; border-color: var(--ink); }
+.sign .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sign button { padding: 12px 18px; border: 0; background: var(--ink); color: var(--bg); font: 14px Archivo, sans-serif; cursor: pointer; }
+.sign button:hover { background: #fff; }
+.sign button:disabled { opacity: 0.5; cursor: default; }
+.sign .note { margin: 0; min-height: 20px; color: var(--muted); }
+.signatures { margin-top: 16px; }
+.signatures li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.signatures b { margin-right: 12px; font-size: 15px; }
+.signatures p { margin: 4px 0 0; line-height: 1.5; }
+.more[hidden] { display: none; }
+
 footer { text-align: center; color: var(--faint); font-size: 11px; padding: 0 24px 40px; }
 
 @media (max-width: 600px) {

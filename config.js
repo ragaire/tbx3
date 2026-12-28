@@ -76,6 +76,15 @@ window.CONFIG = {
     note: 'Invite only. You can ask to join from there, Helps if i like you, or know you',
   },
 
+  // Guestbook at the very bottom. It stays hidden whenever its server does not answer.
+  guestbook: {
+    heading: 'Guestbook',
+    title: 'Sign my shit',
+    story: 'Say whatever you want. A bot on my Steam Deck reads it first, mostly to keep other bots out.',
+    button: 'Sign it',
+    api: 'https://guestbook.ragaire.chat',
+  },
+
   links: [
     { label: 'Steam', url: 'https://steamcommunity.com/id/ronnyronan/' },
     { label: 'Tbx3 discord', url: 'https://discord.com/users/1021700689887494145' },

@@ -90,6 +90,21 @@
           <a class="page"><img width="560" height="1164" loading="lazy" decoding="async"></a>
         </div>
       </section>
+
+      <section id="guestbook" hidden>
+        <h2></h2>
+        <p class="big"></p>
+        <p class="story"></p>
+        <form class="sign">
+          <label>Name <input name="name" maxlength="30" autocomplete="nickname" required></label>
+          <label>Message <textarea name="message" maxlength="280" rows="3" required></textarea></label>
+          <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <button type="submit"></button>
+          <p class="note" role="status"></p>
+        </form>
+        <ol class="signatures"></ol>
+        <button class="more" type="button" hidden>Show more</button>
+      </section>
     </main>
 
     <footer>Previews via Deezer · Listening via Last.fm</footer>

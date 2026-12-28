@@ -326,6 +326,61 @@
     section.hidden = false;
   }
 
+  /* ---------- Guestbook (its own small server) ---------- */
+  async function guestbook() {
+    const g = C.guestbook;
+    if (!g) return;
+    // While editing, open the site with ?guestbook=http://127.0.0.1:8095 to use a local copy.
+    const api = (LOCAL && new URLSearchParams(location.search).get('guestbook')) || g.api;
+    let entries;
+    try {
+      const res = await fetch(`${api}/entries`);
+      if (!res.ok) return;
+      entries = await res.json();
+    } catch { return; } // server is off: leave the section hidden
+
+    const section = $('#guestbook');
+    $('h2', section).textContent = g.heading;
+    $('.big', section).textContent = g.title;
+    $('.story', section).textContent = g.story;
+    const form = $('form', section), send = $('button', form), note = $('.note', form);
+    send.textContent = g.button;
+
+    const ol = $('.signatures', section), more = $('.more', section);
+    const show = n => {
+      for (const e of entries.splice(0, n)) {
+        const li = el('li');
+        const date = new Date(e.at * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+        li.append(el('b', null, e.name), el('span', 'sub', date), el('p', null, e.message));
+        ol.append(li);
+      }
+      more.hidden = !entries.length;
+    };
+    if (!entries.length) ol.append(el('li', 'empty', 'Nobody has signed yet. Be first.'));
+    show(10);
+    more.addEventListener('click', () => show(20));
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      send.disabled = true;
+      note.textContent = 'Signing…';
+      try {
+        const res = await fetch(`${api}/sign`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const data = await res.json();
+        note.textContent = data.ok || data.error;
+        if (res.ok) form.reset();
+      } catch {
+        note.textContent = 'Could not reach the guestbook. Your message is still here, try again in a bit.';
+      }
+      send.disabled = false;
+    });
+    section.hidden = false;
+  }
+
   /* ---------- Live listening via Last.fm ---------- */
   function ago(seconds) {
     const s = Date.now() / 1000 - seconds;
@@ -383,6 +438,7 @@
   bio();
   build();
   chat();
+  guestbook();
   listening();
   steam();
   songs('#top-songs', top, true, `Top ${top.length || limits.topSongs || 5} songs`);
