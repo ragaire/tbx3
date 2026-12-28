@@ -79,8 +79,8 @@ window.CONFIG = {
   // Guestbook at the very bottom. It stays hidden whenever its server does not answer.
   guestbook: {
     heading: 'Guestbook',
-    title: 'Sign my shit',
-    story: 'Say whatever you want. A bot on my Steam Deck reads it first, mostly to keep other bots out.',
+    title: 'Sign my shit cuh',
+    story: 'Everything gets reviewed by a bot on my steam deck before it gets here , so dont expect it to appear right away!!!!',
     button: 'Sign it',
     api: 'https://guestbook.ragaire.chat',
   },
