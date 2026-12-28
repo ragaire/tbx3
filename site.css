@@ -118,6 +118,26 @@ img:not([src]) { visibility: hidden; }
 .get[hidden] { display: none; }
 .get a { padding: 12px 18px; background: var(--ink); color: var(--bg); font: 14px Archivo, sans-serif; }
 .get a:hover { background: #fff; color: var(--bg); text-decoration: none; }
+.more { padding: 11px 18px; border: 1px solid var(--faint); background: none; color: var(--ink); font: 14px Archivo, sans-serif; cursor: pointer; }
+.more:hover { border-color: var(--ink); }
+.about {
+  width: min(560px, calc(100vw - 32px)); max-height: min(85vh, 760px); padding: 32px; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line); background: #1c1b1a; color: var(--ink);
+}
+.about::backdrop { background: rgb(10 10 10 / 0.8); }
+html:has(.about[open]) { overflow: hidden; }
+.about h3 { margin: 0 48px 10px 0; font: 28px/1.05 Archivo, sans-serif; letter-spacing: -0.03em; }
+.about .intro { margin: 0; color: var(--muted); line-height: 1.55; }
+.about h4 { margin: 26px 0 8px; font: 15px Archivo, sans-serif; }
+.about ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.5; }
+.about li + li { margin-top: 6px; }
+.about li::marker { color: var(--faint); }
+.about .close {
+  position: sticky; float: right; top: -20px; width: 44px; height: 44px; margin: -20px -20px 0 0; padding: 0;
+  border: 0; background: #1c1b1a; color: var(--muted); font: 26px/1 Arial, sans-serif; cursor: pointer;
+}
+.about .close:hover { color: var(--ink); }
+.about .close:focus-visible { outline-offset: -6px; }
 
 footer { text-align: center; color: var(--faint); font-size: 11px; padding: 0 24px 40px; }
 

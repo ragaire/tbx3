@@ -276,6 +276,29 @@
       get.append(a, el('span', 'sub', b.download.note));
       get.hidden = false;
     }
+    if (b.about) {
+      const box = $('.about', section);
+      $('h3', box).textContent = b.about.title;
+      $('.intro', box).textContent = b.about.intro || '';
+      for (const [heading, lines] of b.about.blocks || []) {
+        const ul = el('ul');
+        for (const line of lines) ul.append(el('li', null, line));
+        box.append(el('h4', null, heading), ul);
+      }
+      const open = el('button', 'more', b.about.button);
+      open.type = 'button';
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.addEventListener('click', () => { box.showModal(); box.scrollTop = 0; });
+      $('.close', box).addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { // a click on the backdrop lands on the dialog, outside its box
+        const r = box.getBoundingClientRect();
+        if (e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) box.close();
+      });
+      const get = $('.get', section);
+      const file = $('a', get);
+      if (file) file.after(open); else get.append(open);
+      get.hidden = false;
+    }
     section.hidden = false;
   }
 
