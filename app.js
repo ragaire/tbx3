@@ -260,7 +260,11 @@
     photo.src = b.image;
     $('.big', section).textContent = b.title || '';
     $('.story', section).textContent = b.story || '';
-    for (const [k, v] of b.specs || []) $('dl', section).append(el('dt', null, k), el('dd', null, v));
+    for (const [k, v, url] of b.specs || []) {
+      const dd = el('dd', null, url ? null : v);
+      if (url) dd.append(link(v, url));
+      $('dl', section).append(el('dt', null, k), dd);
+    }
     for (const s of b.screens || []) {
       const shot = img(s.src);
       shot.alt = s.alt || '';
@@ -299,6 +303,26 @@
       if (file) file.after(open); else get.append(open);
       get.hidden = false;
     }
+    section.hidden = false;
+  }
+
+  function chat() {
+    const c = C.chat;
+    if (!c) return;
+    const section = $('#chat');
+    $('h2', section).textContent = c.heading;
+    $('.logo', section).src = c.logo;
+    $('.big', section).textContent = c.title;
+    $('.story', section).textContent = c.story;
+    $('.privacy', section).textContent = c.privacy || '';
+    for (const l of c.links || []) $('.refs', section).append(link(l.label, l.url));
+    $('.get', section).append(link(c.button, c.url), el('span', 'sub', c.note));
+    const page = $('.page', section);
+    page.href = c.url;
+    page.target = '_blank';
+    page.rel = 'noopener';
+    $('img', page).alt = c.alt;
+    $('img', page).src = c.image;
     section.hidden = false;
   }
 
@@ -358,6 +382,7 @@
   const top = list('topSongs').slice(0, limits.topSongs ?? 5);
   bio();
   build();
+  chat();
   listening();
   steam();
   songs('#top-songs', top, true, `Top ${top.length || limits.topSongs || 5} songs`);

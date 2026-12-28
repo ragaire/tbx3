@@ -139,12 +139,23 @@ html:has(.about[open]) { overflow: hidden; }
 .about .close:hover { color: var(--ink); }
 .about .close:focus-visible { outline-offset: -6px; }
 
+/* Ragaire Chat */
+.build dd a, .refs a { color: var(--ink); text-decoration: underline; }
+.build dd a:hover, .refs a:hover { color: #fff; }
+.refs { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; font-size: 13px; }
+.build.chat { grid-template-columns: 1fr 240px; }
+.build.chat .logo { width: 72px; height: 72px; margin-bottom: 20px; border-radius: 16px; transform: none; filter: none; }
+.build.chat .page img { border-radius: 18px; transform: rotate(4deg); }
+.build.chat .page:hover img { transform: rotate(0) scale(1.03); }
+
 footer { text-align: center; color: var(--faint); font-size: 11px; padding: 0 24px 40px; }
 
 @media (max-width: 600px) {
   .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .build { grid-template-columns: 1fr; gap: 32px; }
   .build img { width: 62%; margin: 0 auto; }
+  .build.chat { grid-template-columns: 1fr; }
+  .build.chat .logo { margin: 0 0 20px; }
   .screens { gap: 8px; }
   .screens img { border-radius: 8px; }
   nav { max-width: 360px; gap: 0 22px; }

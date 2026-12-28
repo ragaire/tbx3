@@ -18,7 +18,7 @@ window.CONFIG = {
     story: 'A dead piece of shit huawei p20 lite turns out to make a good mp3 player. The battery was always terrible, but a flash of LeaOS 20 and a custom default home-screen launcher app makes the perfect ipod thing.',
     specs: [
       ['phone', 'Huawei P20 Lite, 2018'],
-      ['system', 'LeaOS 20'],
+      ['system', 'LeaOS 20', 'https://sourceforge.net/projects/altairfr-huawei/files/LeaOS-20.0/'],
       ['player', 'custom app, under 50 KB'],
       ['removed', 'cameras, speakers, back cover'],
       ['case', 'clear plastic and tape'],
@@ -56,6 +56,24 @@ window.CONFIG = {
         ]],
       ],
     },
+  },
+
+  // Ragaire Chat section at the bottom. Delete this whole block to hide it.
+  chat: {
+    heading: 'Ragaire Chat',
+    logo: 'builds/ragaire-logo.webp',
+    title: 'My personal ripoff',
+    story: 'I made my own snapchat/TG/Whatsapp. Snaps, chats and voice notes, for me and the people I let in. It gives everyone their own page too, this is mine. Ironically, it uses GoLang, Developed by Google ie the BIGGEST DATA STEALER IN HISTORY!!!!!!!!!!!!!',
+    privacy: 'Messages, snaps and voice notes are end to end encrypted with MLS, I can still see who you talk to and when, just not what you said. It may not be perfect but im a schizo chud and i dont like social media companies. AND ALGORITHMS. It is unaudited because i dont care.',
+    links: [
+      { label: 'OpenMLS, the encryption it uses', url: 'https://github.com/openmls/openmls' },
+      { label: 'How MLS works', url: 'https://www.rfc-editor.org/rfc/rfc9420.html' },
+    ],
+    image: 'builds/ragaire-page.webp',
+    alt: 'My Ragaire Chat page: TBX3 title over an eagle and an American flag',
+    button: 'See my page',
+    url: 'https://me.ragaire.chat/ronan',
+    note: 'Invite only. You can ask to join from there, Helps if i like you, or know you',
   },
 
   links: [
