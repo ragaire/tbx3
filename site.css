@@ -203,3 +203,17 @@ footer { text-align: center; color: var(--faint); font-size: 11px; padding: 0 24
 @media (prefers-reduced-motion: reduce) {
   #intro, #intro .slide { transition: opacity 0.4s ease; transform: none; }
 }
+
+/* Village behind the page (town.js) */
+#town { position: fixed; inset: 0; z-index: -1; background: #10151b; overflow: hidden; }
+#town video, #town img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+#town::after { content: ''; position: absolute; inset: 0; background: #0c0e11; opacity: 0; transition: opacity 1.4s; }
+.town-done #town::after { opacity: var(--dim, 0.5); transition-duration: 1.4s; }
+:is(.town-on, .town-done) { --muted: #d6c6b6; --faint: #a89b8e; --line: rgb(255 223 196 / 0.16); }
+.town-on { overflow: hidden; }
+.town-on body > :is(header, main, footer) { opacity: 0; }
+.town-done body > :is(header, main, footer) { animation: town-text 0.9s ease-out backwards; }
+.town-done body > main { animation-delay: 0.35s; }
+.town-done body > footer { animation-delay: 0.6s; }
+@keyframes town-text { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .town-done body > :is(header, main, footer) { animation: none; } }

@@ -94,6 +94,13 @@ window.CONFIG = {
 
   favouriteGames: [],
 
+  // After the intro a village builds itself, then the page comes in on top.
+  // One is picked at random each visit. Delete this whole block to turn it off.
+  town: {
+    dim: 0.55,  // how dark the village goes behind the text, 0 to 1
+    videos: ['town/rosduff', 'town/inishfinn', 'town/athard'],
+  },
+
   intro: {
     seconds: 2.6,
     show: 1,   

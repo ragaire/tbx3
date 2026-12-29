@@ -31,6 +31,7 @@
     if (done) return;
     done = true;
     root.classList.remove('intro-on');
+    dispatchEvent(new Event('intro-done')); // town.js starts here
     if (!overlay) return;
     overlay.classList.add('out');
     setTimeout(() => overlay.remove(), 700);
