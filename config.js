@@ -9,19 +9,19 @@ window.CONFIG = {
     ['IQ', '147'],
   ],
 
-  // The thing I made. Delete this whole block to hide the section.
+  // The thing I made.
   build: {
     heading: 'Pocket Player',
     image: 'builds/pocket-player.webp',
     alt: 'Back of a Huawei P20 Lite in a clear case, with the battery, ribbon cables and circuit board showing',
     title: 'My mp3 Player',
-    story: 'A dead piece of shit huawei p20 lite turns out to make a good mp3 player. The battery was always terrible, but a flash of LeaOS 20 and a custom default home-screen launcher app makes the perfect ipod thing.',
+    story: '',
     specs: [
       ['phone', 'Huawei P20 Lite, 2018'],
       ['system', 'LeaOS 20', 'https://sourceforge.net/projects/altairfr-huawei/files/LeaOS-20.0/'],
       ['player', 'custom app, under 50 KB'],
       ['removed', 'cameras, speakers, back cover'],
-      ['case', 'clear plastic and tape'],
+      ['case', 'clear plastic and tape :P'],
     ],
     screens: [
       { src: 'builds/launcher-now.webp', alt: 'Now playing screen: Eye In The Sky by The Alan Parsons Project' },
@@ -29,7 +29,6 @@ window.CONFIG = {
       { src: 'builds/launcher-rail.webp', alt: 'Song list with a large letter K while scrolling A to Z' },
     ],
     download: { label: 'Download the launcher', file: 'builds/PocketPlayer-4.apk', note: 'APK, 49 KB. Android 8 or newer.' },
-    // The popup. Each block is a heading and a list of lines.
     about: {
       button: 'How it works',
       title: 'Pocket Player',
@@ -58,12 +57,11 @@ window.CONFIG = {
     },
   },
 
-  // Ragaire Chat section at the bottom. Delete this whole block to hide it.
   chat: {
     heading: 'Ragaire Chat',
     logo: 'builds/ragaire-logo.webp',
-    title: 'My personal ripoff',
-    story: 'I made my own snapchat/TG/Whatsapp. Snaps, chats and voice notes, for me and the people I let in. It gives everyone their own page too, this is mine. Ironically, it uses GoLang, Developed by Google ie the BIGGEST DATA STEALER IN HISTORY!!!!!!!!!!!!!',
+    title: 'RAGAIRE CHAT',
+    story: 'Snaps, chats and voice notes, for me and the people I let in. It gives everyone their own page too, this is mine. Ironically, it uses GoLang, Developed by Google ie the BIGGEST DATA STEALER IN HISTORY!!!!!!!!!!!!!',
     privacy: 'Messages, snaps and voice notes are end to end encrypted with MLS, I can still see who you talk to and when, just not what you said. It may not be perfect but im a schizo chud and i dont like social media companies. AND ALGORITHMS. It is unaudited because i dont care.',
     links: [
       { label: 'OpenMLS, the encryption it uses', url: 'https://github.com/openmls/openmls' },
@@ -76,11 +74,10 @@ window.CONFIG = {
     note: 'Invite only. You can ask to join from there, Helps if i like you, or know you',
   },
 
-  // Guestbook at the very bottom. It stays hidden whenever its server does not answer.
   guestbook: {
     heading: 'Guestbook',
     title: 'Sign my shit cuh',
-    story: 'Everything gets reviewed by a bot on my steam deck before it gets here , so dont expect it to appear right away!!!!',
+    story: '',
     button: 'Sign it',
     api: 'https://guestbook.ragaire.chat',
   },
